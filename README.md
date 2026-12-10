@@ -27,6 +27,8 @@ being hidden.
 
 All inference runs on the machine. Images and videos never leave it.
 
+<img width="1364" height="841" alt="98c1d867-0f3b-4568-b710-0a0f8347a762" src="https://github.com/user-attachments/assets/bc145805-a06e-40c4-87e3-3655a6d5020c" />
+
 ## First run
 
 The installer ships the application and the engine source, but not the model
