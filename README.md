@@ -9,7 +9,7 @@ A premium Windows desktop workspace for local AI character animation. Load a
 character image, load a reference performance, and a locally hosted diffusion
 engine transfers the motion — fully offline, no cloud, no API keys.
 
-![brand](build/icon.png)
+<img width="1254" height="1254" alt="Icône turbine néon bleue 海南天天中彩票" src="https://github.com/user-attachments/assets/89edc792-ec36-4f76-aaee-40fa894e4c73" />
 
 ## What it does
 
