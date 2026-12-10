@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#121826" />
+      <stop offset="0.55" stop-color="#0B0E15" />
+      <stop offset="1" stop-color="#07090D" />
+    </linearGradient>
+    <linearGradient id="blade" x1="120" y1="360" x2="392" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2E6BFF" />
+      <stop offset="0.5" stop-color="#4B9BFF" />
+      <stop offset="1" stop-color="#A98BFF" />
+    </linearGradient>
+    <linearGradient id="arc" x1="320" y1="112" x2="416" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9F7BFF" />
+      <stop offset="1" stop-color="#3D8BFF" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+      <stop stop-color="#3D8BFF" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#3D8BFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#DCE8FF" />
+      <stop offset="1" stop-color="#7FB0FF" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#bg)" />
+  <rect x="1" y="1" width="510" height="510" rx="117" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2" />
+  <circle cx="256" cy="256" r="210" fill="url(#glow)" />
+  
+<g transform="translate(256 256)">
+  <g>
+    
+      <path d="M0 -128 L64 -88 L26 -16 L0 0 Z"
+        fill="url(#blade)" opacity="1.00"
+        transform="rotate(0)" />
+      <path d="M0 -128 L64 -88 L26 -16 L0 0 Z"
+        fill="url(#blade)" opacity="0.93"
+        transform="rotate(60)" />
+      <path d="M0 -128 L64 -88 L26 -16 L0 0 Z"
+        fill="url(#blade)" opacity="0.86"
+        transform="rotate(120)" />
+      <path d="M0 -128 L64 -88 L26 -16 L0 0 Z"
+        fill="url(#blade)" opacity="0.79"
+        transform="rotate(180)" />
+      <path d="M0 -128 L64 -88 L26 -16 L0 0 Z"
+        fill="url(#blade)" opacity="0.72"
+        transform="rotate(240)" />
+      <path d="M0 -128 L64 -88 L26 -16 L0 0 Z"
+        fill="url(#blade)" opacity="0.65"
+        transform="rotate(300)" />
+  </g>
+  <circle r="28" fill="#07090D" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+  <circle r="9" fill="url(#core)" />
+</g>
+<path d="M332 122 A152 152 0 0 1 400 214" stroke="url(#arc)" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+<path d="M120 380 A152 152 0 0 1 102 300" stroke="url(#arc)" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+
+</svg>

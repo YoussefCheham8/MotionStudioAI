@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+release/
+release-*/
+build/tools/
+build/winCodeSign/
+
+# local runtime workspace: python env, model weights, outputs
+MotionStudioAI/
+outputs/
+cache/
+logs/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# vendor upstream git metadata and unused assets
+backend/vendor/MimicMotion/.git/
+backend/vendor/MimicMotion/assets/
+
+# misc
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

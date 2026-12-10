@@ -1,0 +1,123 @@
+{
+  "name": "motion-studio-ai",
+  "version": "1.0.0",
+  "description": "MOTION STUDIO AI",
+  "author": {
+    "name": "Youssef Cheham",
+    "url": "https://github.com/YoussefCheham8"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/YoussefCheham8/MotionStudioAI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YoussefCheham8/MotionStudioAI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YoussefCheham8/MotionStudioAI/issues"
+  },
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "assets": "node scripts/assets.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run assets && vite build && electron-builder --win nsis",
+    "pack": "npm run assets && vite build && electron-builder --win dir",
+    "start": "electron .",
+    "self-test": "node scripts/self-test.mjs",
+    "shot": "electron . --screenshot=MotionStudioAI/logs/ui.png"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^2.1.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sharp": "^0.33.5",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "ai.motionstudio.desktop",
+    "productName": "MOTION STUDIO AI",
+    "copyright": "Copyright © 2026 Youssef Cheham",
+    "afterPack": "scripts/afterPack.js",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/engine",
+        "to": "engine",
+        "filter": [
+          "**/*",
+          "!__pycache__/**"
+        ]
+      },
+      {
+        "from": "backend/scripts",
+        "to": "scripts",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "backend/vendor/MimicMotion",
+        "to": "engine/vendor/MimicMotion",
+        "filter": [
+          "**/*",
+          "!.git/**",
+          "!assets/figures/**",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "backend/tests/assets",
+        "to": "tests/assets"
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "MotionStudioAI",
+      "artifactName": "MotionStudioAI-Setup-${version}.${ext}",
+      "publisherName": "Youssef Cheham",
+      "legalTrademarks": "MOTION STUDIO AI",
+      "requestedExecutionLevel": "asInvoker",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MOTION STUDIO AI",
+      "uninstallDisplayName": "MOTION STUDIO AI",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "license": "build/license.txt",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

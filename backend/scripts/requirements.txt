@@ -1,0 +1,20 @@
+# MOTION STUDIO AI - engine dependencies (known-good on Windows x64 / CUDA 12.1)
+# PyTorch is installed separately from the CUDA 12.1 index before this file.
+# diffusers 0.27 pins huggingface_hub < 0.26; 0.36 breaks the import chain.
+diffusers==0.27.0
+transformers==4.32.1
+accelerate==0.28.0
+decord==0.6.0
+einops==0.8.2
+omegaconf==2.4.0
+opencv-python==4.9.0.80
+onnxruntime==1.17.3
+numpy==1.26.4
+pillow==10.3.0
+tqdm==4.70.1
+safetensors==0.8.0
+huggingface_hub==0.25.2
+hf_transfer==0.1.9
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
+matplotlib==3.11.2

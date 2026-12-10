@@ -1,0 +1,141 @@
+const settings = {
+  model: "mimicmotion",
+  resolution: 448,
+  frames: 16,
+  steps: 20,
+  guidance: 2,
+  seed: 42,
+  fpsOut: 12,
+  decodeChunk: 4,
+};
+
+const info = {
+  name: "MOTION STUDIO AI",
+  author: "Youssef Cheham",
+  version: "1.0.0",
+  packaged: false,
+  root: "C:\\MotionStudioAI",
+  paths: {},
+  hardware: {
+    gpu: "NVIDIA GeForce GTX 1080 Ti",
+    vramGB: 11,
+    ramGB: 16,
+    cpu: "Intel Core i7-7700K",
+    cores: 8,
+    diskFreeGB: 54.9,
+    ffmpeg: true,
+    platform: "Windows_NT 10.0.19045",
+  },
+  settings,
+};
+
+const probe = {
+  ok: true,
+  python: { python: "3.11.18", torch: "2.4.1+cu121", cuda: true, gpu: "NVIDIA GeForce GTX 1080 Ti", vramGB: 11.8, capability: "6.1" },
+  models: {
+    active: "mimicmotion",
+    activeName: "MimicMotion 1.1",
+    root: "C:\\MotionStudioAI\\models",
+    list: [
+      {
+        id: "mimicmotion",
+        name: "MimicMotion 1.1",
+        vendor: "Tencent",
+        license: "Apache-2.0",
+        precision: "fp16 · SVD-XT 1.1",
+        description: "Confidence-aware pose guidance · SVD-XT backbone · ICML 2025",
+        runnable: true,
+        installed: true,
+        active: true,
+        bytes: 3545000000,
+        root: "C:\\MotionStudioAI\\models\\alternative_models\\mimicmotion",
+        components: {
+          svd: { label: "SVD VAE (fp16)", role: "Temporal decoder for latent → pixels", exists: true, bytes: 195531910 },
+          imageEncoder: { label: "CLIP ViT-H image encoder", role: "Conditions the character identity", exists: true, bytes: 1264217240 },
+          checkpoint: { label: "MimicMotion 1.1 weights", role: "Pose-net + animation UNet", exists: true, bytes: 1685531456 },
+          dwdet: { label: "DWPose detector", role: "YOLOX-L body detection (ONNX)", exists: true, bytes: 217341116 },
+          dwpose: { label: "DWPose whole-body", role: "133-keypoint pose estimation (ONNX)", exists: true, bytes: 134400000 },
+        },
+      },
+      {
+        id: "scail2",
+        name: "SCAIL-2 14B",
+        vendor: "ZAI",
+        license: "MIT",
+        precision: "quantized · Wan 2.1 backbone",
+        description: "End-to-end character animation, replacement and multi-reference driving",
+        runnable: false,
+        installed: false,
+        active: false,
+        bytes: 0,
+        root: "C:\\MotionStudioAI\\models\\alternative_models\\scail2",
+        reason:
+          "The official checkpoint set is 82 GB and targets bf16/fp8 GPUs. A quantized build fits the disk, but this GTX 1080 Ti has 11 GB VRAM and 16 GB RAM, and the local engine does not stream quantized weights yet.",
+        components: {
+          unet: { label: "SCAIL-2 DiT (GGUF Q3_K_M)", role: "14B Wan 2.1 backbone · quantized", exists: false, bytes: 0 },
+          textEncoder: { label: "UMT5-XXL text encoder (GGUF Q4_K_M)", role: "Prompt conditioning", exists: false, bytes: 0 },
+          clipVision: { label: "CLIP ViT-H vision tower", role: "Reference-image conditioning", exists: false, bytes: 0 },
+          vae: { label: "Wan 2.1 VAE", role: "Latent ↔ pixel video conversion", exists: false, bytes: 0 },
+          sam: { label: "SAM 3.1 multiplex", role: "Subject mask tracking", exists: false, bytes: 0 },
+          lora: { label: "LightX2V distill LoRA", role: "Few-step sampling", exists: false, bytes: 0 },
+        },
+      },
+      {
+        id: "wan_animate",
+        name: "Wan 2.2 Animate-14B",
+        vendor: "Wan-AI",
+        license: "Apache-2.0",
+        precision: "bf16 / fp8",
+        description: "Unified character animation model released by Wan-AI",
+        runnable: false,
+        installed: false,
+        active: false,
+        bytes: 0,
+        root: "C:\\MotionStudioAI\\models\\wan_animate",
+        reason:
+          "Official single-GPU inference targets ~80 GB VRAM and a ~70 GB checkpoint set. This machine has 11 GB VRAM, 16 GB RAM and limited free disk.",
+        components: {},
+      },
+    ],
+  },
+};
+
+const outputs = [];
+
+const mock = {
+  info: async () => info,
+  probe: async () => probe,
+  generate: async () => ({ id: "mock" }),
+  cancel: async () => ({ ok: true }),
+  onJobEvent: () => () => {},
+  mediaUrl: async () => "",
+  pick: async () => null,
+  outputs: async () => outputs,
+  deleteOutput: async () => ({ ok: true }),
+  exportOutput: async () => null,
+  reveal: async () => ({ ok: true }),
+  open: async () => ({ ok: true }),
+  settings: async () => settings,
+  saveSettings: async (patch) => ({ ...settings, ...patch }),
+  logs: async () => "",
+  setupStatus: async () => ({
+    root: info.root,
+    pythonReady: true,
+    modelsReady: true,
+    uv: null,
+    diskFreeGB: 54.9,
+    downloadGB: 8.2,
+    running: false,
+    state: { status: "idle", percent: 0, stage: "", message: "" },
+    logs: [],
+  }),
+  startSetup: async () => ({ ok: true }),
+  cancelSetup: async () => ({ ok: true }),
+  onSetupEvent: () => () => {},
+  filePath: () => "",
+  platform: "win32",
+  versions: { electron: "33", chrome: "130" },
+};
+
+export const api = window.motion || mock;
+export const isMock = !window.motion;

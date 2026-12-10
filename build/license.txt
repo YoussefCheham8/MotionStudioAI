@@ -1,0 +1,21 @@
+MOTION STUDIO AI
+Created by Youssef Cheham
+
+End User License Agreement
+
+1. MOTION STUDIO AI is an offline desktop application that runs open-source
+   generative models on your own hardware. No cloud inference is used.
+
+2. The application and its interface are provided by Youssef Cheham.
+   Copyright (c) 2026 Youssef Cheham. All rights reserved.
+
+3. Bundled / downloaded model components remain under their own licenses:
+   - MimicMotion (Tencent) - Apache License 2.0
+   - DWPose (yzd-v / OpenMMLab) - Apache License 2.0
+   - Stable Video Diffusion XT 1.1 (Stability AI) - Stability AI Community License
+   Copies of these licenses are stored with the model files and on the About page.
+
+4. You are responsible for the content you generate and for having the rights
+   to the images and videos you process.
+
+5. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
